@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarah's Teaching Corner - TeachCreate.io</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #FEF7FF 0%, #F0F9FF 50%, #F0FDF4 100%);
+            color: #111827;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .site-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .site-header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #4F46E5;
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav a {
+            color: #6B7280;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav a:hover {
+            background: #F3F4F6;
+            color: #4F46E5;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 32px 32px;
+            margin-bottom: 2rem;
+        }
+
+        .banner-image {
+            height: 300px;
+            background: linear-gradient(135deg, #FFE4E6 0%, #FEF3C7 30%, #DBEAFE 60%, #F3E8FF 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .banner-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
+        }
+
+        .profile-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .profile-main {
+            display: flex;
+            align-items: flex-end;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .avatar-section {
+            position: relative;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #A855F7, #3B82F6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            border: 6px solid white;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 20;
+        }
+
+        .verified-badge {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            width: 32px;
+            height: 32px;
+            background: #10B981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .profile-info {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .store-name {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            color: #111827;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #A855F7, #3B82F6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .teacher-title {
+            color: #6B7280;
+            font-size: 1.125rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .bio {
+            color: #4B5563;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .follow-button {
+            background: linear-gradient(135deg, #A855F7, #3B82F6);
+            color: white;
+            border: none;
+            padding: 0.875rem 2rem;
+            border-radius: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(168, 85, 247, 0.3);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .follow-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(168, 85, 247, 0.4);
+        }
+
+        .support-button {
+            background: rgba(245, 158, 11, 0.1);
+            color: #D97706;
+            border: 2px solid #FDE68A;
+            padding: 0.875rem 2rem;
+            border-radius: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .support-button:hover {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: #F59E0B;
+            transform: translateY(-2px);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .stat-value {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.75rem;
+            color: #111827;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: #6B7280;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .badges-section {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1.5rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        /* About Section */
+        .about-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #111827;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .about-text {
+            color: #4B5563;
+            line-height: 1.8;
+            font-size: 1.125rem;
+        }
+
+        /* Pinned Creations */
+        .pinned-section {
+            margin-bottom: 3rem;
+        }
+
+        .pinned-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .pinned-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+
+        .pinned-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .pinned-thumbnail {
+            height: 160px;
+            background: linear-gradient(135deg, #A855F7 0%, #3B82F6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pinned-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(245, 158, 11, 0.9);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .pinned-info {
+            padding: 1.5rem;
+        }
+
+        .pinned-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .pinned-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #6B7280;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .pinned-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pinned-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: #6B7280;
+            font-size: 0.875rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .content-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .search-container {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            border: 2px solid rgba(229, 231, 235, 0.5);
+            border-radius: 16px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #A855F7;
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+            background: white;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6B7280;
+            font-size: 1.25rem;
+        }
+
+        .filter-chips {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-chip {
+            padding: 0.5rem 1.25rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(229, 231, 235, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: #6B7280;
+            font-size: 0.875rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-chip:hover {
+            border-color: #A855F7;
+            color: #A855F7;
+            background: rgba(168, 85, 247, 0.05);
+        }
+
+        .filter-chip.active {
+            background: linear-gradient(135deg, #A855F7, #3B82F6);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tool-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .tool-thumbnail {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-price {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(16, 185, 129, 0.9);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .tool-info {
+            padding: 1.5rem;
+        }
+
+        .tool-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-description {
+            color: #6B7280;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .tool-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .tool-tag {
+            background: rgba(168, 85, 247, 0.1);
+            color: #A855F7;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .tool-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(229, 231, 235, 0.3);
+        }
+
+        .tool-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: #6B7280;
+            font-size: 0.875rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .profile-content {
+                padding: 1rem;
+            }
+
+            .profile-main {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2rem;
+            }
+
+            .store-name {
+                font-size: 2rem;
+            }
+
+            .action-buttons {
+                justify-content: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-container {
+                max-width: none;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pinned-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes shimmer {
+            0% { background-position: -200px 0; }
+            100% { background-position: calc(200px + 100%) 0; }
+        }
+
+        .loading {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200px 100%;
+            animation: shimmer 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Site Header -->
+    <header class="site-header">
+        <div class="site-header-content">
+            <a href="#" class="logo">TeachCreate.io</a>
+            <nav class="nav">
+                <a href="#">Explore</a>
+                <a href="#">Categories</a>
+                <a href="#">Creators</a>
+                <a href="#">My Toolkit</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <div class="banner-image">
+            <div class="banner-pattern"></div>
+        </div>
+        <div class="profile-content">
+            <div class="profile-main">
+                <div class="avatar-section">
+                    <div class="avatar">SM</div>
+                    <div class="verified-badge">✓</div>
+                </div>
+                <div class="profile-info">
+                    <h1 class="store-name">Sarah's Teaching Corner</h1>
+                    <p class="teacher-title">3rd Grade Teacher • Math & Science Specialist</p>
+                    <p class="bio">Creating engaging, hands-on learning experiences that make math and science come alive for young learners. 8+ years in elementary education.</p>
+                    <div class="action-buttons">
+                        <button class="follow-button" onclick="toggleFollow()">
+                            <span>👥</span>
+                            <span id="followText">Follow</span>
+                        </button>
+                        <button class="support-button" onclick="openSupportModal()">
+                            <span>☕</span>
+                            Buy me a coffee
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🧰</div>
+                <div class="stat-value">8,412</div>
+                <div class="stat-label">Classroom Uses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value">2,847</div>
+                <div class="stat-label">Followers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value">4.9</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-value">47</div>
+                <div class="stat-label">Tools Created</div>
+            </div>
+        </div>
+
+        <div class="badges-section">
+            <div class="badge">
+                <span>🏆</span>
+                Top Creator 2024
+            </div>
+            <div class="badge">
+                <span>💎</span>
+                Premium Seller
+            </div>
+            <div class="badge">
+                <span>🎯</span>
+                Math Specialist
+            </div>
+            <div class="badge">
+                <span>🔬</span>
+                Science Expert
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div class="about-section">
+            <h2 class="section-title">
+                <span>💝</span>
+                About Sarah
+            </h2>
+            <p class="about-text">
+                "Hi there! I'm Sarah, and I've been teaching 3rd grade for over 8 years. My passion is making math and science accessible and fun for all learners. I believe every child can succeed when given the right tools and encouragement. My classroom tools are designed from real classroom experience - tested by real kids and refined based on what actually works. When I'm not teaching, you'll find me hiking with my golden retriever or experimenting with new recipes in the kitchen!"
+            </p>
+        </div>
+
+        <!-- Pinned Creations -->
+        <div class="pinned-section">
+            <h2 class="section-title">
+                <span>📌</span>
+                Featured Creations
+            </h2>
+            <div class="pinned-grid">
+                <div class="pinned-card">
+                    <div class="pinned-thumbnail" style="background: linear-gradient(135deg, #FF6B6B, #4ECDC4);">
+                        <div class="pinned-badge">Featured</div>
+                    </div>
+                    <div class="pinned-info">
+                        <h3 class="pinned-title">Interactive Multiplication Garden</h3>
+                        <div class="pinned-meta">
+                            <span>$12.00</span>
+                            <span>•</span>
+                            <span>Math</span>
+                            <span>•</span>
+                            <span>Grade 3-4</span>
+                        </div>
+                        <div class="pinned-stats">
+                            <div class="pinned-stat">
+                                <span>💖</span>
+                                <span>1,247</span>
+                            </div>
+                            <div class="pinned-stat">
+                                <span>⭐</span>
+                                <span>4.9</span>
+                            </div>
+                            <div class="pinned-stat">
+                                <span>📊</span>
+                                <span>892 uses</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pinned-card">
+                    <div class="pinned-thumbnail" style="background: linear-gradient(135deg, #A8E6CF, #FFD93D);">
+                        <div class="pinned-badge">Popular</div>
+                    </div>
+                    <div class="pinned-info">
+                        <h3 class="pinned-title">Science Lab Safety Simulator</h3>
+                        <div class="pinned-meta">
+                            <span>$15.00</span>
+                            <span>•</span>
+                            <span>Science</span>
+                            <span>•</span>
+                            <span>Grade 2-5</span>
+                        </div>
+                        <div class="pinned-stats">
+                            <div class="pinned-stat">
+                                <span>💖</span>
+                                <span>934</span>
+                            </div>
+                            <div class="pinned-stat">
+                                <span>⭐</span>
+                                <span>4.8</span>
+                            </div>
+                            <div class="pinned-stat">
+                                <span>📊</span>
+                                <span>1,156 uses</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pinned-card">
+                    <div class="pinned-thumbnail" style="background: linear-gradient(135deg, #FFB6C1, #87CEEB);">
+                        <div class="pinned-badge">New</div>
+                    </div>
+                    <div class="pinned-info">
+                        <h3 class="pinned-title">Fraction Pizza Party</h3>
+                        <div class="pinned-meta">
+                            <span>$10.00</span>
+                            <span>•</span>
+                            <span>Math</span>
+                            <span>•</span>
+                            <span>Grade 3-4</span>
+                        </div>
+                        <div class="pinned-stats">
+                            <div class="pinned-stat">
+                                <span>💖</span>
+                                <span>567</span>
+                            </div>
+                            <div class="pinned-stat">
+                                <span>⭐</span>
+                                <span>5.0</span>
+                            </div>
+                            <div class="pinned-stat">
+                                <span>📊</span>
+                                <span>423 uses</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="content-header">
+                <h2 class="section-title">
+                    <span>🎯</span>
+                    All Teaching Tools
+                </h2>
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" placeholder="Search Sarah's tools...">
+                </div>
+            </div>
+
+            <div class="filter-chips">
+                <div class="filter-chip active" data-filter="all">All Tools</div>
+                <div class="filter-chip" data-filter="math">Math</div>
+                <div class="filter-chip" data-filter="science">Science</div>
+                <div class="filter-chip" data-filter="grade-3">Grade 3</div>
+                <div class="filter-chip" data-filter="grade-4">Grade 4</div>
+                <div class="filter-chip" data-filter="interactive">Interactive</div>
+                <div class="filter-chip" data-filter="assessment">Assessment</div>
+            </div>
+
+            <div class="tools-grid">
+                <div class="tool-card" data-category="math grade-3 interactive">
+                    <div class="tool-thumbnail" style="background: linear-gradient(135deg, #FF9A9E, #FECFEF);">
+                        <div class="tool-price">$12.00</div>
+                    </div>
+                    <div class="tool-info">
+                        <h3 class="tool-title">Interactive Multiplication Garden</h3>
+                        <p class="tool-description">Help students master multiplication facts through a beautiful garden-themed interactive experience.</p>
+                        <div class="tool-tags">
+                            <span class="tool-tag">Math</span>
+                            <span class="tool-tag">Grade 3</span>
+                            <span class="tool-tag">Interactive</span>
+                        </div>
+                        <div class="tool-stats">
+                            <div class="tool-stat">
+                                <span>💖</span>
+                                <span>1,247</span>
+                            </div>
+                            <div class="tool-stat">
+                                <span>⭐</span>
+                                <span>4.9</span>
+                            </div>
+                            <div class="tool-stat">
+                                <span>📊</span>
+                                <span>892</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-category="science grade-2 grade-3 grade-4 grade-5">
+                    <div class="tool-thumbnail" style="background: linear-gradient(135deg, #A8E6CF, #88D8C0);">
+                        <div class="tool-price">$15.00</div>
+                    </div>
+                    <div class="tool-info">
+                        <h3 class="tool-title">Science Lab Safety Simulator</h3>
+                        <p class="tool-description">Teach lab safety through interactive scenarios and virtual experiments.</p>
+                        <div class="tool-tags">
+                            <span class="tool-tag">Science</span>
+                            <span class="tool-tag">Safety</span>
+                            <span class="tool-tag">Interactive</span>
+                        </div>
+                        <div class="tool-stats">
+                            <div class="tool-stat">
+                                <span>💖</span>
+                                <span>934</span>
+                            </div>
+                            <div class="tool-stat">
+                                <span>⭐</span>
+                                <span>4.8</span>
+                            </div>
+                            <div class="tool-stat">
+                                <span>📊</span>
+                                <span>1,156</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-category="math grade-3 grade-4 interactive">
+                    <div class="tool-thumbnail" style="background: linear-gradient(135deg, #FFB6C1, #FFA0AC);">
+                        <div class="tool-price">$10.00</div>
+                    </div>
+                    <div class="tool-info">
+                        <h3 class="tool-title">Fraction Pizza Party</h3>
+                        <p class="tool-description">Make fractions delicious! Students learn fractions by creating and sharing virtual pizzas.</p>
+                        <div class="tool-tags">
+                            <span class="tool-tag">Math</span>
+                            <span class="tool-tag">Fractions</span>
+                            <span class="tool-tag">Grade 3-4</span>
+                        </div>
+                        <div class="tool-stats">
+                            <div class="tool-stat">
+                                <span>💖</span>
+                                <span>567</span>
+                            </div>
+                            <div class="tool-stat">
+                                <span>⭐</span>
+                                <span>5.0</span>
+                            </div>
+                            <div class="tool-stat">
+                                <span>📊</span>
+                                <span>423</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-category="math assessment grade-3">
+                    <div class="tool-thumbnail" style="background: linear-gradient(135deg, #87CEEB, #98D8E8);">
+                        <div class="tool-price">$8.00</div>
+                    </div>
+                    <div class="tool-info">
+                        <h3 class="tool-title">Math Fact Fluency Tracker</h3>
+                        <p class="tool-description">Track student progress on math facts with engaging visual progress charts.</p>
+                        <div class="tool-tags">
+                            <span class="tool-tag">Math</span>
+                            <span class="tool-tag">Assessment</span>
+                            <span class="tool-tag">Tracking</span>
+                        </div>
+                        <div class="tool-stats">
+                            <div class="tool-stat">
+                                <span>💖</span>
+                                <span>789</span>
+                            </div>
+                            <div class="tool-stat">
+                                <span>⭐</span>
+                                <span>4.7</span>
+                            </div>
+                            <div class="tool-stat">
+                                <span>📊</span>
+                                <span>1,234</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-category="science grade-3 grade-4 interactive">
+                    <div class="tool-thumbnail" style="background: linear-gradient(135deg, #DDA0DD, #E6E6FA);">
+                        <div class="tool-price">$18.00</div>
+                    </div>
+                    <div class="tool-info">
+                        <h3 class="tool-title">Weather Station Explorer</h3>
+                        <p class="tool-description">Students become meteorologists with this interactive weather tracking and prediction tool.</p>
+                        <div class="tool-tags">
+                            <span class="tool-tag">Science</span>
+                            <span class="tool-tag">Weather</span>
+                            <span class="tool-tag">Interactive</span>
+                        </div>
+                        <div class="tool-stats">
+                            <div class="tool-stat">
+                                <span>💖</span>
+                                <span>445</span>
+                            </div>
+                            <div class="tool-stat">
+                                <span>⭐</span>
+                                <span>4.9</span>
+                            </div>
+                            <div class="tool-stat">
+                                <span>📊</span>
+                                <span>678</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-category="math grade-4 assessment">
+                    <div class="tool-thumbnail" style="background: linear-gradient(135deg, #F0E68C, #FFE4B5);">
+                        <div class="tool-price">$14.00</div>
+                    </div>
+                    <div class="tool-info">
+                        <h3 class="tool-title">Geometry Shape Detective</h3>
+                        <p class="tool-description">Students solve mysteries using geometric shapes and properties in this engaging adventure.</p>
+                        <div class="tool-tags">
+                            <span class="tool-tag">Math</span>
+                            <span class="tool-tag">Geometry</span>
+                            <span class="tool-tag">Grade 4</span>
+                        </div>
+                        <div class="tool-stats">
+                            <div class="tool-stat">
+                                <span>💖</span>
+                                <span>623</span>
+                            </div>
+                            <div class="tool-stat">
+                                <span>⭐</span>
+                                <span>4.8</span>
+                            </div>
+                            <div class="tool-stat">
+                                <span>📊</span>
+                                <span>891</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Follow button functionality
+        let isFollowing = false;
+        function toggleFollow() {
+            const button = document.querySelector('.follow-button');
+            const text = document.getElementById('followText');
+            
+            if (!isFollowing) {
+                button.style.background = 'linear-gradient(135deg, #10B981, #059669)';
+                text.textContent = 'Following';
+                isFollowing = true;
+                
+                // Show notification
+                showNotification('You are now following Sarah\'s Teaching Corner! 🎉');
+            } else {
+                button.style.background = 'linear-gradient(135deg, #A855F7, #3B82F6)';
+                text.textContent = 'Follow';
+                isFollowing = false;
+                
+                showNotification('You unfollowed Sarah\'s Teaching Corner');
+            }
+        }
+
+        // Support modal functionality
+        function openSupportModal() {
+            const amounts = ['$3', '$5', '$10', '$25'];
+            const amount = prompt(`Support Sarah with a tip! Choose an amount:\n${amounts.join(', ')}\n\nOr enter a custom amount:`);
+            
+            if (amount) {
+                showNotification(`Thank you for supporting Sarah with ${amount}! ☕💖`);
+            }
+        }
+
+        // Filter functionality
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                // Update active state
+                document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                
+                // Filter tools
+                const filter = chip.dataset.filter;
+                const tools = document.querySelectorAll('.tool-card');
+                
+                tools.forEach(tool => {
+                    if (filter === 'all' || tool.dataset.category.includes(filter)) {
+                        tool.style.display = 'block';
+                        tool.style.animation = 'fadeIn 0.3s ease';
+                    } else {
+                        tool.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Search functionality
+        document.querySelector('.search-input').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const tools = document.querySelectorAll('.tool-card');
+            
+            tools.forEach(tool => {
+                const title = tool.querySelector('.tool-title').textContent.toLowerCase();
+                const description = tool.querySelector('.tool-description').textContent.toLowerCase();
+                
+                if (title.includes(query) || description.includes(query)) {
+                    tool.style.display = 'block';
+                } else {
+                    tool.style.display = 'none';
+                }
+            });
+        });
+
+        // Tool card click functionality
+        document.querySelectorAll('.tool-card, .pinned-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const title = card.querySelector('.tool-title, .pinned-title').textContent;
+                showNotification(`Opening ${title}... 🚀`);
+            });
+        });
+
+        // Notification system
+        function showNotification(message) {
+            // Remove existing notification
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #10B981, #059669);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+                z-index: 1000;
+                font-weight: 600;
+                transform: translateX(100%);
+                transition: all 0.3s ease;
+                max-width: 300px;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Add CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Smooth scroll for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading states for better UX
+        function addLoadingState(element) {
+            element.style.opacity = '0.7';
+            element.style.pointerEvents = 'none';
+            
+            setTimeout(() => {
+                element.style.opacity = '1';
+                element.style.pointerEvents = 'auto';
+            }, 500);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add entrance animations
+            const cards = document.querySelectorAll('.stat-card, .tool-card, .pinned-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96c533a234dd8dd0',t:'MTc1NDcyMDk5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
